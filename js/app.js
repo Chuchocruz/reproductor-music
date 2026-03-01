@@ -1,8 +1,7 @@
 
-
+// Se declaran las variables de los elementos del reproductor
 const title_song = document.querySelector('.reproductor-m h1');
 
-console.log("Titulo: ", title_song);
 
 const name_artist = document.querySelector('.reproductor-m p');
 
@@ -17,7 +16,9 @@ const btnplay = document.querySelector('.controles button.btn-pausaplay');
 const btnback = document.querySelector('.controles button.btn-atras');
 const btnnext = document.querySelector('.controles button.bt-siguiente');
 
+console.log("Titulo: ", title_song);
 
+// Para fines practicos se usa un array 
 const canciones = [
     {
         title: 'All The Way Live (SpiderMan Across the Spider Verse)',
@@ -55,13 +56,42 @@ function actualizarInfo () {
 btnplay.addEventListener('click', reproducir);
 
 function reproducir() {
-    iniciaCancion();
+    if (cancion.paused) {
+        iniciaCancion();
+        iconplay.classList.add('bi-pause');
+        iconplay.classList.remove('bi-play-fill');
+        
+    } else {
+        pausarcancion();
+        iconplay.classList.add('bi-play-fill');
+        iconplay.classList.remove('bi-pause');
+    }
     
+}
+
+function pausarcancion() {
+    cancion.pause();
 }
 
 function iniciaCancion() {
     cancion.play();
+    
+    
 }
+
+cancion.addEventListener('timeupdate', function(){
+
+    if (!cancion.paused) {
+        progreso.value = cancion.currentTime;
+    }
+
+});
+
+progreso.addEventListener('input', function(){
+
+    cancion.currentTime = progreso.value;
+
+});
 
 actualizarInfo();
 
